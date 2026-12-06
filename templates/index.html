@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigitRecognizer | ANN Deep Learning</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">✦</span> Digit<span>Recognizer</span></div>
+<nav><a href="#draw">⌂ Home</a><a href="#about">ⓘ About</a><a href="#results">▥ Results</a><a href="#contact">✉ Contact</a></nav></header>
+<div class="app-layout"><aside class="sidebar">
+<a class="active" href="#draw">⌂ &nbsp; Home</a><a href="#about">⚙ &nbsp; Train Model</a><a href="#results">▥ &nbsp; View Results</a><a href="#about">ⓘ &nbsp; About Project</a>
+<div class="side-art">🧠<strong>AI Powered<br>Digit Recognition</strong><span>Draw · Predict · Explore</span></div>
+</aside><main>
+<section class="hero"><p class="eyebrow">DEEP LEARNING · MNIST DATASET</p>
+<h1>Handwritten Digit <span>Recognition</span></h1>
+<p>Draw a number from 0 to 9 and let a fully connected Artificial Neural Network recognize it.</p></section>
+<section class="workspace" id="draw">
+<div class="panel draw-panel"><div class="panel-head"><div><small>INTERACTIVE CANVAS</small><h2>Draw a digit</h2></div><span class="live">● READY</span></div>
+<canvas id="drawCanvas" width="280" height="280" aria-label="Drawing canvas"></canvas>
+<div class="actions"><button class="primary" id="predictBtn">✦ Predict digit</button><button class="secondary" id="clearBtn">Clear canvas</button>
+<label class="upload">Upload image <input type="file" id="uploadInput" accept="image/*"></label></div>
+<p class="hint">Use your mouse or touch. Draw one large digit in the center.</p></div>
+<div class="panel prediction"><small>MODEL PREDICTION</small><h2>Your result</h2>
+<div class="digit-result" id="digitResult">?</div><div class="confidence" id="confidence">Draw a digit to begin</div>
+<div class="bars" id="probabilityBars"></div><p class="hint" id="status">Model status: checking…</p></div>
+<div class="panel performance"><small>MODEL PERFORMANCE</small><h2>Test accuracy</h2>
+<div class="performance-score">{{ metrics.get('test_accuracy', '—') }}{% if metrics.get('test_accuracy') is not none %}%{% endif %}</div>
+<div class="performance-track"><span style="width:{{ metrics.get('test_accuracy', 0) }}%"></span></div>
+<ul class="feature-list"><li>✓ MNIST Dataset</li><li>✓ Fully Connected ANN</li><li>✓ Normalized Input</li><li>✓ Softmax Output Layer</li></ul>
+</div>
+</section>
+<section class="stats" id="results">
+<div class="stat"><small>TEST ACCURACY</small><strong>{{ metrics.get('test_accuracy', '—') }}{% if metrics.get('test_accuracy') is not none %}%{% endif %}</strong><span>Measured on 10,000 MNIST test images</span></div>
+<div class="stat"><small>DATASET</small><strong>70,000</strong><span>Grayscale digit images</span></div>
+<div class="stat"><small>OUTPUT CLASSES</small><strong>10</strong><span>Digits 0 through 9</span></div>
+<div class="stat"><small>ARCHITECTURE</small><strong>ANN</strong><span>Fully connected dense layers</span></div>
+</section>
+<section class="panel about" id="about"><small>HOW IT WORKS</small><h2>From your drawing to a prediction</h2>
+<div class="steps"><div><b>01</b><h3>Preprocess</h3><p>Convert to grayscale, resize to 28×28 and normalize pixel values to 0–1.</p></div>
+<div><b>02</b><h3>Learn</h3><p>A fully connected ANN learns patterns from the MNIST training dataset.</p></div>
+<div><b>03</b><h3>Predict</h3><p>Softmax outputs probabilities for all ten possible digits.</p></div></div></section>
+<section class="dashboard-reports" id="training-reports">
+<div class="report-card"><div class="report-title"><span>▥</span><div><small>TRAINING METRICS</small><h2>Accuracy & Loss</h2></div></div>
+{% if metrics.get('test_accuracy') is not none and (static_report_exists is defined and static_report_exists) %}
+<img src="{{ url_for('static', filename='results/accuracy.png') }}" alt="Training and validation accuracy graph">
+{% else %}
+<div class="chart-placeholder"><div class="chart-lines"><i></i><i></i><i></i><i></i></div><strong>Training graph will appear here</strong><span>Run python train.py to generate real training curves</span></div>
+{% endif %}</div>
+<div class="report-card"><div class="report-title"><span>▦</span><div><small>MODEL EVALUATION</small><h2>Confusion Matrix</h2></div></div>
+{% if metrics.get('test_accuracy') is not none %}
+<img src="{{ url_for('static', filename='results/confusion_matrix.png') }}" alt="MNIST confusion matrix">
+{% else %}
+<div class="matrix-placeholder">{% for n in range(100) %}<i></i>{% endfor %}</div><p class="placeholder-note">Generated from the 10,000 MNIST test images after training</p>
+{% endif %}</div>
+<div class="report-card"><div class="report-title"><span>⌁</span><div><small>ERROR ANALYSIS</small><h2>Misclassified Digits</h2></div></div>
+{% if metrics.get('test_accuracy') is not none %}
+<img src="{{ url_for('static', filename='results/misclassified.png') }}" alt="Misclassified MNIST examples">
+{% else %}
+<div class="sample-placeholder"><span>0</span><span>3</span><span>5</span><span>8</span><span>9</span></div><p class="placeholder-note">Real incorrect predictions will appear here after training</p>
+{% endif %}</div>
+</section>
+</main></div><footer id="contact">🎓 &nbsp; Handwritten Digit Recognition &nbsp; | &nbsp; Deep Learning Project <span>Made with ♥ using Python, TensorFlow & Flask</span></footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body></html>
